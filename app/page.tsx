@@ -90,8 +90,8 @@ export default function Home() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-float pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-200/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 animate-float [animation-delay:2s] pointer-events-none" />
       
-      <div className="absolute top-10 left-10 opacity-10 pointer-events-none">
-        <Image src="/ornamen-1.svg" alt="" width={100} height={100} className="w-24 sm:w-32 rotate-12 invert" />
+      <div className="absolute top-10 left-0 opacity-10 pointer-events-none">
+        <Image src="/ornamen-1.svg" alt="" width={100} height={100} className="w-20 sm:w-28 rotate-12 invert" />
       </div>
       <div className="absolute right-0 top-1/4 opacity-10 pointer-events-none">
         <Image src="/ornamen-3.svg" alt="" width={200} height={200} className="w-48 sm:w-64 invert" />
