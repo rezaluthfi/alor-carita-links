@@ -187,7 +187,7 @@ export default function Home() {
             </div>
 
             <div className="space-y-1">
-              <h1 className="text-secondary font-bold text-lg sm:text-xl tracking-tight">
+              <h1 className="text-slate-700 font-bold text-lg sm:text-xl tracking-tight">
                 KKN-PPM UGM PERIODE II 2026
               </h1>
               <p className="text-slate-500 text-sm sm:text-base font-light">
@@ -362,7 +362,7 @@ export default function Home() {
 
         {/* --- FOOTER --- */}
         <footer className="text-center py-2 border-t border-slate-200/50">
-          <p className="text-xs text-slate-400 font-medium tracking-widest">
+          <p className="text-xs text-slate-400 font-light tracking-widest">
             © 2026 Tim KKN-PPM UGM Alor Carita
           </p>
         </footer>
