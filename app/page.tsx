@@ -106,21 +106,21 @@ export default function Home() {
         <header className="flex flex-col items-center text-center space-y-6 mb-12 animate-fade-in-up">
           
           {/* Logo Cluster - Single Combined Logo */}
-          <div className="hover:scale-105 transition-transform duration-300">
+          <div className="bg-white px-3 py-1.5 rounded-full shadow-sm hover:scale-105 transition-transform duration-300">
             <Image 
               src="/logo-all.svg" 
               alt="Logo UGM Alor Carita KKN-PPM" 
               width={320} 
               height={80} 
-              className="h-8 sm:h-10 w-auto object-contain" 
+              className="h-5 sm:h-6 w-auto object-contain" 
               priority 
             />
           </div>
 
           {/* Titles */}
           <div className="space-y-3">
-             <div className="relative w-80 h-24 sm:w-[28rem] sm:h-32 mx-auto">
-                <Image src="/alor-carita-title.svg" alt="Alor Carita" fill className="object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.3)]" />
+             <div className="relative w-[22rem] h-28 sm:w-[28rem] sm:h-32 mx-auto">
+                <Image src="/alor-carita-title.svg" alt="Alor Carita" fill className="object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.15)]" />
              </div>
              
              <div className="space-y-1">
@@ -134,12 +134,12 @@ export default function Home() {
           </div>
 
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-sky-500/10 to-cyan-500/10 border border-sky-500/20 rounded-full">
-            <span className="relative flex h-3 w-3">
+          <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 bg-gradient-to-r from-sky-500/10 to-cyan-500/10 border border-sky-500/20 rounded-full">
+            <span className="relative flex h-3 w-3 flex-shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
             </span>
-            <span className="text-sky-700 font-medium text-sm tracking-wide">
+            <span className="text-sky-700 font-medium text-xs sm:text-sm tracking-wide">
               Rekrutmen Terbuka Sedang Berlangsung!
             </span>
           </div>
@@ -176,11 +176,11 @@ export default function Home() {
           ))}
           
           {/* Deadline Notice */}
-          <div className="flex items-center justify-center gap-2 p-4 bg-amber-50/50 border border-amber-200/50 rounded-xl">
-            <svg className="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex items-center justify-center gap-2 p-3 sm:p-4 bg-amber-50/50 border border-amber-200/50 rounded-xl">
+            <svg className="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-sm text-amber-700 font-medium">
+            <p className="text-xs sm:text-sm text-amber-700 font-medium text-center">
               Pendaftaran ditutup: <span className="font-bold">28 Desember 2025</span>
             </p>
           </div>
