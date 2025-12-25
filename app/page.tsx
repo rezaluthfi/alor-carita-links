@@ -339,7 +339,7 @@ export default function Home() {
           <section className="bg-white/60 backdrop-blur-sm rounded-xl p-5 sm:p-6 border border-white/50 shadow-sm">
             <h3 className="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 mb-3 sm:mb-4">
               <span className="w-1.5 h-5 sm:h-6 bg-secondary rounded-full"></span>
-              Sosial Media
+              Media Sosial
             </h3>
             <div className="space-y-2 sm:space-y-3">
               {socialLinks.map((social, idx) => (
