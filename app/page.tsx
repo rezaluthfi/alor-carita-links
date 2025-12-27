@@ -135,6 +135,7 @@ export default function Home() {
     minutes: 0,
     seconds: 0,
   });
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState(true);
 
   useEffect(() => {
     // Target date: December 29, 2025, 00:00:00
@@ -145,6 +146,7 @@ export default function Home() {
       const difference = targetDate - now;
 
       if (difference > 0) {
+        setIsRegistrationOpen(true);
         setTimeLeft({
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
           hours: Math.floor(
@@ -154,6 +156,7 @@ export default function Home() {
           seconds: Math.floor((difference % (1000 * 60)) / 1000),
         });
       } else {
+        setIsRegistrationOpen(false);
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       }
     };
@@ -249,114 +252,184 @@ export default function Home() {
           </div>
 
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 bg-linear-to-r from-sky-500/10 to-cyan-500/10 border border-sky-500/20 rounded-full">
-            <span className="relative flex h-3 w-3 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
-            </span>
-            <span className="text-sky-700 font-medium text-xs sm:text-sm tracking-wide">
-              Rekrutmen Terbuka Sedang Berlangsung!
-            </span>
-          </div>
+          {isRegistrationOpen ? (
+            <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 bg-linear-to-r from-sky-500/10 to-cyan-500/10 border border-sky-500/20 rounded-full">
+              <span className="relative flex h-3 w-3 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+              </span>
+              <span className="text-sky-700 font-medium text-xs sm:text-sm tracking-wide">
+                Rekrutmen Terbuka Sedang Berlangsung!
+              </span>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-6 bg-linear-to-r from-red-500/10 to-rose-500/10 border border-red-500/20 rounded-full">
+              <span className="relative flex h-3 w-3 shrink-0">
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+              <span className="text-red-700 font-medium text-xs sm:text-sm tracking-wide">
+                Pendaftaran Telah Ditutup
+              </span>
+            </div>
+          )}
 
           {/* Countdown Timer */}
-          <div className="w-full max-w-md space-y-3">
-            <div className="text-center">
-              <p className="text-sm font-semibold text-slate-700 mb-1">
-                Waktu Tersisa Pendaftaran
+          {isRegistrationOpen ? (
+            <div className="w-full max-w-md space-y-3">
+              <div className="text-center">
+                <p className="text-sm font-semibold text-slate-700 mb-1">
+                  Waktu Tersisa Pendaftaran
+                </p>
+                <p className="text-xs text-slate-500">
+                  Ditutup: 29 Desember 2025, 00:00 WIB
+                </p>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                      {timeLeft.days}
+                    </div>
+                    <div className="text-xs text-sky-100 mt-1 font-medium">
+                      Hari
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                      {timeLeft.hours}
+                    </div>
+                    <div className="text-xs text-sky-100 mt-1 font-medium">
+                      Jam
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                      {timeLeft.minutes}
+                    </div>
+                    <div className="text-xs text-sky-100 mt-1 font-medium">
+                      Menit
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                      {timeLeft.seconds}
+                    </div>
+                    <div className="text-xs text-sky-100 mt-1 font-medium">
+                      Detik
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full max-w-md bg-linear-to-br from-red-50 to-rose-50 border border-red-200 rounded-xl p-6 text-center">
+              <svg
+                className="w-16 h-16 mx-auto text-red-500 mb-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <p className="text-lg font-bold text-red-700 mb-1">
+                Pendaftaran Telah Ditutup
               </p>
-              <p className="text-xs text-slate-500">
-                Ditutup: 29 Desember 2025, 00:00 WIB
+              <p className="text-sm text-red-600">
+                Terima kasih atas antusiasmenya, Teman Alor!. Periode rekrutmen
+                terbuka telah berakhir pada 29 Desember 2025.
               </p>
             </div>
-
-            <div className="grid grid-cols-4 gap-2 sm:gap-3">
-              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                    {timeLeft.days}
-                  </div>
-                  <div className="text-xs text-sky-100 mt-1 font-medium">
-                    Hari
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                    {timeLeft.hours}
-                  </div>
-                  <div className="text-xs text-sky-100 mt-1 font-medium">
-                    Jam
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                    {timeLeft.minutes}
-                  </div>
-                  <div className="text-xs text-sky-100 mt-1 font-medium">
-                    Menit
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                    {timeLeft.seconds}
-                  </div>
-                  <div className="text-xs text-sky-100 mt-1 font-medium">
-                    Detik
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          )}
         </header>
 
         {/* --- MAIN LINKS --- */}
         <section className="space-y-4 mb-12 animate-fade-in-up [animation-delay:200ms]">
-          {links.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${link.title} - ${link.description}`}
-              className="group flex items-center p-5 bg-white/70 hover:bg-white backdrop-blur-md border border-white/60 hover:border-sky-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 hover:shadow-sky-100/50 transition-all duration-300 min-h-20"
-            >
-              <div className="p-3 bg-sky-50 text-sky-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors duration-300 shrink-0">
-                {link.icon}
-              </div>
-              <div className="ml-4 flex-1">
-                <h3 className="text-slate-700 font-semibold group-hover:text-primary transition-colors">
-                  {link.title}
-                </h3>
-                <p className="text-xs text-slate-500 mt-1 group-hover:text-slate-600">
-                  {link.description}
-                </p>
-              </div>
-              <div className="text-slate-400 group-hover:text-sky-500 transition-colors shrink-0">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+          {isRegistrationOpen
+            ? links.map((link, index) => (
+                <a
+                  key={index}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.title} - ${link.description}`}
+                  className="group flex items-center p-5 bg-white/70 hover:bg-white backdrop-blur-md border border-white/60 hover:border-sky-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 hover:shadow-sky-100/50 transition-all duration-300 min-h-20"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </div>
-            </a>
-          ))}
+                  <div className="p-3 bg-sky-50 text-sky-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors duration-300 shrink-0">
+                    {link.icon}
+                  </div>
+                  <div className="ml-4 flex-1">
+                    <h3 className="text-slate-700 font-semibold group-hover:text-primary transition-colors">
+                      {link.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1 group-hover:text-slate-600">
+                      {link.description}
+                    </p>
+                  </div>
+                  <div className="text-slate-400 group-hover:text-sky-500 transition-colors shrink-0">
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </div>
+                </a>
+              ))
+            : links.map((link, index) => (
+                <div
+                  key={index}
+                  className="flex items-center p-5 bg-slate-100/70 backdrop-blur-md border border-slate-300/60 rounded-xl shadow-sm min-h-20 opacity-60 cursor-not-allowed"
+                >
+                  <div className="p-3 bg-slate-200 text-slate-400 rounded-lg shrink-0">
+                    {link.icon}
+                  </div>
+                  <div className="ml-4 flex-1">
+                    <h3 className="text-slate-500 font-semibold">
+                      {link.title}
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      {link.description}
+                    </p>
+                  </div>
+                  <div className="text-slate-400 shrink-0">
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              ))}
         </section>
 
         {/* --- SOCIALS & LOCATIONS --- */}
