@@ -649,7 +649,7 @@ export default function Home() {
         {/* --- FOOTER --- */}
         <footer className="text-center py-2 border-t border-slate-200/50">
           <p className="text-xs text-slate-400 font-light tracking-widest">
-            © 2026 Tim KKN-PPM UGM Alor Carita
+            © 2026 KKN-PPM UGM Alor Carita. All rights reserved.
           </p>
         </footer>
       </main>
