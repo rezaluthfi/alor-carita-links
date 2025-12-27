@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 // Data content
 const links = [
@@ -126,6 +129,41 @@ const locations = [
 ];
 
 export default function Home() {
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    // Target date: December 29, 2025, 00:00:00
+    const targetDate = new Date("2025-12-29T00:00:00").getTime();
+
+    const updateCountdown = () => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor(
+            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          ),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000),
+        });
+      } else {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      }
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen relative overflow-hidden bg-linear-to-br from-sky-50 via-cyan-50/50 to-blue-100/30 text-slate-800">
       {/* Dynamic Background Ornaments */}
@@ -221,25 +259,62 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Deadline Warning */}
-          <div className="flex items-center justify-center gap-2 px-4 py-2 bg-amber-50/80 border border-amber-200 rounded-full">
-            <svg
-              className="w-4 h-4 text-amber-600 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <p className="text-xs sm:text-sm text-amber-700 font-medium">
-              Pendaftaran ditutup:{" "}
-              <span className="font-bold">28 Desember 2025</span>
-            </p>
+          {/* Countdown Timer */}
+          <div className="w-full max-w-md space-y-3">
+            <div className="text-center">
+              <p className="text-sm font-semibold text-slate-700 mb-1">
+                Waktu Tersisa Pendaftaran
+              </p>
+              <p className="text-xs text-slate-500">
+                Ditutup: 29 Desember 2025, 00:00 WIB
+              </p>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
+              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    {timeLeft.days}
+                  </div>
+                  <div className="text-xs text-sky-100 mt-1 font-medium">
+                    Hari
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    {timeLeft.hours}
+                  </div>
+                  <div className="text-xs text-sky-100 mt-1 font-medium">
+                    Jam
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    {timeLeft.minutes}
+                  </div>
+                  <div className="text-xs text-sky-100 mt-1 font-medium">
+                    Menit
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-linear-to-br from-sky-500 to-cyan-500 rounded-xl p-3 sm:p-4 shadow-lg">
+                <div className="text-center">
+                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                    {timeLeft.seconds}
+                  </div>
+                  <div className="text-xs text-sky-100 mt-1 font-medium">
+                    Detik
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -289,7 +364,7 @@ export default function Home() {
           {/* Locations */}
           <section className="bg-white/60 backdrop-blur-sm rounded-xl p-5 sm:p-6 border border-white/50 shadow-sm">
             <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-3 sm:mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-5 sm:h-6 bg-primary rounded-full"></span>
+              <span className="w-1.5 h-5 sm:h-6 bg-secondary rounded-full"></span>
               Lokasi KKN
             </h3>
             <div className="space-y-2 sm:space-y-3">
